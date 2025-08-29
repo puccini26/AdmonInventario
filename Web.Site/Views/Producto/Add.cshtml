@@ -1,0 +1,41 @@
+﻿<div class="row d-flex justify-content-center">
+    <div class="col-md-8 mb-4">
+        <h1>
+            Agregar Tipo de Producto
+        </h1>
+        <hr />
+    </div>
+    <div class="col-md-8">
+        <form>
+            <div class="form-group mb-3">
+                <label for="tipoProducto">Tipo de producto:</label>
+                <input type="text" class="form-control" id="tipoProducto" placeholder="Ingrese nombre" name="tipoProducto" data-bind="value: tipoProducto">
+            </div>
+            <button class="btn btn-primary mt-3" data-bind="click: $root.GuardarProducto.bind()">Guardar</button>
+            <a class="btn btn-primary mt-3"  href="@Url.Action("Index", "Producto")">
+                Volver
+            </a>
+        </form>
+    </div>
+</div>
+
+<div class="modal fade" id="mdlInfo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">INFORMACIÓN</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <span data-bind="text: mensajeModal"></span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bind="click: $root.cerrarModal.bind()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/app/producto/AgregarViewModel.js"></script>
+}

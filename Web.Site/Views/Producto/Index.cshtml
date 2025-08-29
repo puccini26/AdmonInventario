@@ -1,0 +1,162 @@
+﻿@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="row">
+    <!-- TIPOS DE PRODUCTOS-->
+    <div class="col-md-4">
+        <div class="col-md-12 mb-4">
+            <h3>
+                Listado de Tipos de Producto
+            </h3>
+            <hr />
+        </div>
+        <div class="col-md-12 mb-2 text-end">
+            <a href="@Url.Action("Add", "Producto")">
+                <button class="btn btn-primary">Agregar Tipo de Producto</button>
+            </a>
+        </div>
+        <div class="col-md-12">
+            <table class="table table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th width="10%">
+                            Acciones
+                        </th>
+                        <th>
+                            TipoProducto
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ko foreach: listaTipoProductos -->
+                    <tr>
+                        <td>
+                            <span style="cursor: pointer;" title="Editar Registro" data-bind="click: $root.editarTipoProducto.bind($data, Id)">
+                                <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </span>
+                            &emsp;
+                            <span style="cursor: pointer;" title="Eliminar Registro" data-bind="click: $root.eliminarTipoProducto.bind($data, Id)">
+                                <i class="fa fa-trash" aria-hidden="true"></i>
+                            </span>
+                        </td>
+                        <td>
+                            <span data-bind="text: TipoProducto"></span>
+                        </td>
+                    </tr>
+                    <!-- /ko -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-1"></div>
+
+    <!-- PRODUCTOS-->
+    <div class="col-md-7">
+        <div class="col-md-12 mb-4 text-end">
+            <h3>
+                Productos
+            </h3>
+            <hr />
+        </div>
+        <div class="col-md-12 mb-2 text-end">
+            <a href="@Url.Action("Add", "DetalleProducto")">
+                <button class="btn btn-primary">Agregar un Producto</button>
+            </a>
+        </div>
+        <div class="col-md-12">
+            <table class="table table-bordered text-center">
+                <thead>
+                    <tr>
+                        <th width="10%">
+                            Acciones
+                        </th>
+                        <th>
+                            Nombre Producto
+                        </th>
+                        <th>
+                            Descripcion
+                        </th>
+                        <th>
+                            Fecha Vencimiento
+                        </th>
+                        <th>
+                            Estado Producto
+                        </th>
+                        <th>
+                            Tipo Producto
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- ko foreach: listaProductos -->
+                    <tr>
+                        <td>
+                            <span style="cursor: pointer;" title="Editar Registro" data-bind="click: $root.editarProducto.bind($data, Id)">
+                                <i class="fa fa-pencil" aria-hidden="true"></i>
+                            </span>
+                            &emsp;
+                            <span style="cursor: pointer;" title="Eliminar Registro" data-bind="click: $root.eliminarProducto.bind($data, Id)">
+                                <i class="fa fa-trash" aria-hidden="true"></i>
+                            </span>
+                        </td>
+                        <td>
+                            <span data-bind="text: NombreProducto"></span>
+                        </td>
+                        <td>
+                            <span data-bind="text: Descripcion"></span>
+                        </td>
+                        <td>
+                            <span data-bind="text: moment(FechaVencimiento).format('LL')"></span>
+                        </td>
+                        <td>
+                               
+                            <!-- ko if: (parseInt((new Date() - new Date(FechaVencimiento)) / (1000 * 60 * 60 * 24), 10) <= 3) 
+                                        && 
+                                        (parseInt((new Date() - new Date(FechaVencimiento)) / (1000 * 60 * 60 * 24), 10) > 0)-->
+                            <span>Producto Por Vencer</span>
+                            <!-- /ko -->
+                            <!-- ko ifnot: (parseInt((new Date() - new Date(FechaVencimiento)) / (1000 * 60 * 60 * 24), 10) <= 3) 
+                                            && 
+                                            (parseInt((new Date() - new Date(FechaVencimiento)) / (1000 * 60 * 60 * 24), 10) > 0) -->
+                                <!-- ko if: new Date() >  new Date(FechaVencimiento) -->
+                                    <span>Producto Vencido</span>
+                                <!-- /ko -->
+                                <!-- ko ifnot: new Date() >  new Date(FechaVencimiento)-->
+                                    <span>Producto Vigente</span>
+                                <!-- /ko -->
+                            <!-- /ko -->
+                            
+                        </td>
+                        <td>
+                            <span data-bind="text: TipoProducto"></span>
+                        </td>
+                    </tr>
+                    <!-- /ko -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="mdlInfo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">INFORMACIÓN</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <span data-bind="text: mensajeModal"></span>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bind="click: $root.cerrarModal.bind()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/app/producto/IndexViewModel.js"></script>
+}
